@@ -1,0 +1,719 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>자율 임무수행 10년</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: 고정 상단 탭 + 넓은 여백의 단일 컬럼(본문 68자 폭). 영역(지상·해양·공중)은 고유 색으로 페이지 전체에서 일관되게 표시 */
+:root{
+  --bg:#f4f6f8; --surface:#ffffff; --ink:#18212b; --soft:#4a5563; --faint:#7a8595;
+  --line:#dde2e8; --tint:#eaf1f4; --accent:#0d5e78; --accent-ink:#ffffff; --draft:#a35a08; --draft-bg:#fdf5ea;
+  --ground:#5f7a2e; --sea:#1f5fa8; --air:#0f8a9a; --common:#6b5ca5;
+  --pol:#0d5e78; --prj:#5f7a2e; --ovs:#b0462b;
+  --sans:"IBM Plex Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11161c; --surface:#18202a; --ink:#e6eaef; --soft:#b3bcc8; --faint:#8893a1;
+  --line:#2b3542; --tint:#1d2b33; --accent:#6cc3dc; --accent-ink:#0d1a20; --draft:#f0b366; --draft-bg:#2a2216;
+  --ground:#a8c46d; --sea:#7fb0ec; --air:#62cdd9; --common:#b3a6e6;
+  --pol:#6cc3dc; --prj:#a8c46d; --ovs:#ee9277; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11161c; --surface:#18202a; --ink:#e6eaef; --soft:#b3bcc8; --faint:#8893a1;
+  --line:#2b3542; --tint:#1d2b33; --accent:#6cc3dc; --accent-ink:#0d1a20; --draft:#f0b366; --draft-bg:#2a2216;
+  --ground:#a8c46d; --sea:#7fb0ec; --air:#62cdd9; --common:#b3a6e6;
+  --pol:#6cc3dc; --prj:#a8c46d; --ovs:#ee9277; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.75;word-break:keep-all;overflow-wrap:break-word}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:20px;padding-block:0}
+.brand{font-weight:700;font-size:15px;white-space:nowrap;padding-block:14px}
+.brand span{color:var(--accent)}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+nav.tabs a{font-size:14px;color:var(--soft);text-decoration:none;padding:16px 10px 13px;white-space:nowrap;border-bottom:3px solid transparent}
+nav.tabs a:hover{color:var(--ink)}
+nav.tabs a[aria-current="page"]{color:var(--accent);font-weight:600;border-bottom-color:var(--accent)}
+a{color:var(--accent);text-underline-offset:2px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main{padding-block:36px 64px}
+.page>header{margin-bottom:28px}
+.eyebrow{font-size:13px;font-weight:600;color:var(--accent);letter-spacing:.04em}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.3;font-weight:700;margin:6px 0 10px;text-wrap:balance;letter-spacing:-.01em}
+.lede{font-size:18px;color:var(--soft);max-width:44em;margin:0}
+h2{font-size:22px;font-weight:700;margin:0 0 6px;text-wrap:balance}
+h2+.sub{color:var(--soft);margin:0 0 18px;max-width:46em}
+h3{font-size:17px;font-weight:700;margin:22px 0 6px}
+.block{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:28px 32px;margin-top:20px}
+.prose{max-width:46em}
+.prose p{margin:0 0 12px}
+ul.dots{margin:8px 0 0;padding-left:1.1em;max-width:46em}
+ul.dots li{margin:6px 0}
+ul.dots li::marker{color:var(--accent)}
+.muted{color:var(--soft)}
+.small{font-size:13.5px;color:var(--faint);line-height:1.6}
+sup.s{font-size:11px;font-weight:600;margin-left:2px;white-space:nowrap}
+sup.s a{text-decoration:none;font-family:var(--mono)}
+.num{font-variant-numeric:tabular-nums}
+/* status banner */
+.banner{display:flex;gap:12px;align-items:flex-start;background:var(--tint);border-radius:10px;padding:12px 16px;font-size:14.5px;color:var(--soft);margin-bottom:28px}
+.banner b{color:var(--ink)}
+/* AI draft */
+.draft{background:var(--draft-bg);border:1px solid color-mix(in srgb,var(--draft) 35%,transparent);border-radius:10px;padding:16px 20px;margin-top:16px}
+.draft .lab{display:inline-block;font-size:12px;font-weight:700;color:var(--draft);border:1px solid var(--draft);border-radius:999px;padding:1px 10px;margin-bottom:8px}
+.draft p{margin:0 0 8px}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:8px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;min-width:0}
+.stat b{display:block;font-size:30px;line-height:1.1;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.stat span{display:block;font-size:13.5px;color:var(--soft);line-height:1.5;margin-top:8px}
+/* phases */
+.phases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:8px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
+.phase{padding:18px 20px;min-width:0;border-left:1px solid var(--line)}
+.phase:first-child{border-left:0}
+.phase .when{font-family:var(--mono);font-size:13px;color:var(--faint)}
+.phase .what{font-weight:700;font-size:17px;margin:2px 0 6px}
+.phase p{margin:0;font-size:14.5px;color:var(--soft);line-height:1.6}
+/* scope */
+.scope{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px}
+.scope div{border:1px dashed var(--line);border-radius:10px;padding:14px 16px;min-width:0;color:var(--soft);font-size:14.5px;line-height:1.55}
+.scope div.on{border:2px solid var(--accent);background:var(--surface);color:var(--ink)}
+.scope b{display:block;font-size:15px;color:var(--ink);margin-bottom:4px}
+.scope .tagline{display:block;font-size:12.5px;font-weight:600;margin-top:8px;color:var(--faint)}
+.scope .on .tagline{color:var(--accent)}
+/* domain pills */
+.dom{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;color:var(--surface);white-space:nowrap}
+.dom.g{background:var(--ground)} .dom.s{background:var(--sea)} .dom.a{background:var(--air)} .dom.c{background:var(--common)}
+/* timeline */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px}
+.chip{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--surface);color:var(--soft);padding:5px 14px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.tl-head{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);gap:0;font-size:13px;font-weight:700;color:var(--soft);padding-bottom:8px;border-bottom:2px solid var(--line)}
+.tl-head .r{text-align:left;padding-left:18px}.tl-head .l{text-align:right;padding-right:18px}
+.trow{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);border-bottom:1px solid var(--line)}
+.trow .y{font-family:var(--mono);font-size:16px;font-weight:500;text-align:center;padding-top:12px;background:var(--tint)}
+.trow .col{padding:6px 0;min-width:0}
+.trow .col.l{padding-right:18px}.trow .col.r{padding-left:18px}
+.trow .col .ml{display:none}
+.ev{padding:8px 0}
+.ev+.ev{border-top:1px dashed var(--line)}
+.trow .col.l .ev{text-align:right}
+.ev .meta{font-size:12.5px;color:var(--faint);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.trow .col.l .ev .meta{justify-content:flex-end}
+.ev .meta .k{font-weight:600}
+.ev .meta .k.pol{color:var(--pol)}.ev .meta .k.prj{color:var(--prj)}
+.ev .txt{margin-top:2px;font-size:15px;line-height:1.6}
+.ev .src{font-family:var(--mono);font-size:12px;margin-left:6px;white-space:nowrap}
+.ev.dim{opacity:.28}
+.empty{font-size:13px;color:var(--faint);padding:12px 0}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13.5px;color:var(--soft)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0}
+/* bar chart */
+.chart{margin-top:6px}
+.crow{display:grid;grid-template-columns:52px minmax(0,1fr) 150px;gap:12px;align-items:center;padding:6px 0}
+.crow .y{font-family:var(--mono);font-size:14px;color:var(--soft)}
+.crow .track{height:22px;border-radius:4px;background:var(--tint);overflow:hidden}
+.crow .fill{height:100%;background:var(--accent);border-radius:4px}
+.crow .fill.plan{background:repeating-linear-gradient(135deg,var(--accent) 0 5px,transparent 5px 9px);outline:1px solid var(--accent);outline-offset:-1px}
+.crow .v{font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+.crow .v b{color:var(--ink)}
+/* tables */
+.tbl{overflow-x:auto;margin-top:12px;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.55}
+.tbl table{min-width:640px}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font-size:13px;font-weight:600;color:var(--soft);background:var(--tint);white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+td.code{font-family:var(--mono);font-size:13px;white-space:nowrap}
+tr.hit td{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+details{margin-top:14px}
+summary{cursor:pointer;font-weight:600;color:var(--accent)}
+/* archive */
+.ar-ctl{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+.ar-ctl input,.ar-ctl select{font:inherit;font-size:15px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);min-width:0}
+.ar-ctl input{flex:1 1 260px}
+.count{font-size:13.5px;color:var(--faint);margin-bottom:4px}
+.cat{font-size:12.5px;font-weight:600;color:var(--soft);white-space:nowrap}
+/* roadmap */
+.road{display:grid;grid-template-columns:72px repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.road .hd{font-size:13px;font-weight:600;color:var(--soft);padding:0 4px}
+.road .hd small{display:block;font-family:var(--mono);font-weight:500;color:var(--faint)}
+.road .rl{padding-top:10px}
+.road .cell{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--d);border-radius:8px;padding:10px 12px;font-size:14px;line-height:1.55;color:var(--soft);min-width:0}
+.road .g{--d:var(--ground)} .road .s{--d:var(--sea)} .road .a{--d:var(--air)}
+/* progress bars */
+.cov{display:grid;gap:10px;margin-top:12px}
+.cov .row{display:grid;grid-template-columns:52px minmax(0,1fr) 120px;gap:12px;align-items:center;font-size:14px}
+.cov .tr{display:flex;height:22px;border-radius:4px;overflow:hidden;background:var(--tint)}
+.cov .own{background:var(--d)}
+.cov .need{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--d) 30%,transparent) 0 4px,transparent 4px 8px)}
+.cov .g{--d:var(--ground)} .cov .s{--d:var(--sea)} .cov .a{--d:var(--air)}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:4px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;min-width:0}
+.card .t{font-weight:700;font-size:16px}
+.card .pre{font-size:13px;color:var(--faint);margin:2px 0 8px}
+.card p{margin:0;font-size:14.5px;color:var(--soft);line-height:1.6}
+.draft .cards .card{background:var(--surface)}
+.issues{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.issue{border-left:3px solid var(--accent);padding:4px 0 4px 14px}
+.issue b{display:block}
+.issue p{margin:2px 0 0;font-size:14.5px;color:var(--soft)}
+ol.refs{padding-left:1.4em;margin:0;font-size:14.5px}
+ol.refs li{margin:8px 0;overflow-wrap:anywhere}
+ol.refs .code{font-family:var(--mono);font-size:12.5px;color:var(--faint);margin-right:6px}
+.unk{color:var(--draft);font-weight:600}
+.page[hidden]{display:none}
+@media (max-width:760px){
+  header.top .wrap{flex-direction:column;align-items:stretch;gap:0}
+  .brand{padding-block:10px 0}
+  nav.tabs{margin-left:-8px}
+  nav.tabs a{padding:10px 8px 9px}
+  main{padding-block:24px 48px}
+  .block{padding:20px 18px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .phases,.scope,.cards,.issues{grid-template-columns:1fr}
+  .phase{border-left:0;border-top:1px solid var(--line)} .phase:first-child{border-top:0}
+  .tl-head{display:none}
+  .trow{grid-template-columns:1fr}
+  .trow .y{order:-1;text-align:left;padding:8px 10px}
+  .trow .col.l,.trow .col.r{padding:4px 0}
+  .trow .col.l .ev{text-align:left}
+  .trow .col.l .ev .meta{justify-content:flex-start}
+  .trow .col .ml{display:block;font-size:12px;font-weight:700;color:var(--soft);padding-top:6px}
+  .crow,.cov .row{grid-template-columns:44px minmax(0,1fr)}
+  .crow .v,.cov .row .v{grid-column:2}
+  .road{grid-template-columns:1fr}
+  .road .hd{display:none}
+  .road .rl{padding-top:8px;font-weight:700}
+  .road .cell::before{content:attr(data-p);display:block;font-family:var(--mono);font-size:12px;color:var(--faint)}
+}
+</style>
+
+<header class="top"><div class="wrap">
+  <div class="brand">자율 임무수행 <span>10년</span></div>
+  <nav class="tabs" aria-label="페이지">
+    <a href="#overview" data-p="overview">개요</a>
+    <a href="#timeline" data-p="timeline">과거 10년</a>
+    <a href="#outlook" data-p="outlook">미래 10년</a>
+    <a href="#archive" data-p="archive">자료 아카이브</a>
+    <a href="#method" data-p="method">AI 활용 기록</a>
+    <a href="#sources" data-p="sources">출처</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+
+<!-- 개요 -->
+<section class="page" data-page="overview">
+  <div class="banner"><span><b>초안 v0.6 · 2026. 11. 27. 기준</b> 10월 31일 이후 동향(2027 국방예산, 국방드론본부 창설, 미 자율전쟁사령부, DARPA 신규 과제)을 반영했다. 수치와 사실은 출처를 확인한 것만 실었다. 주황색 <b>AI 초안</b> 상자는 해석과 제언 부분이라, 작성자가 직접 판단해 다시 써야 한다.</span></div>
+  <header>
+    <div class="eyebrow">국방 인공지능과 디지털 기술 · 국방전략기술 ⑥</div>
+    <h1>무인체계는 언제 스스로 임무를 수행하게 될까</h1>
+    <p class="lede">국방전략기술 「자율 임무수행」의 지난 10년(2016~2026)과 다음 10년(2026~2036)을 공개자료로 추적했다.</p>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><b>77</b><span>국방기술기획서에 담긴 자율 임무수행 기술개발소요<sup class="s"><a href="#src-D3">D3</a></sup></span></div>
+    <div class="stat"><b>13</b><span>그중 이미 확보 단계로 본 소요. 대부분 단기 과제다<sup class="s"><a href="#src-D3">D3</a></sup></span></div>
+    <div class="stat"><b>19</b><span>2021~2027년 착수한 자율·군집 기술과제<sup class="s"><a href="#src-D3">D3</a></sup></span></div>
+    <div class="stat"><b>50%+</b><span>2026년 핵심기술 신규과제 중 AI·무인체계 투자 목표<sup class="s"><a href="#src-D2">D2</a></sup></span></div>
+  </div>
+
+  <div class="block">
+    <h2>한 문장 요약</h2>
+    <div class="prose">
+      <p>지난 10년은 원격으로 조종하던 무인체계에 <b>자율·군집 기술 과제를 붙이기 시작한 시기</b>였고, 다음 10년은 무인체계가 <b>스스로 임무를 계획하고 사람은 감독만 하는 단계</b>로 넘어가는 것이 공식 계획이다.<sup class="s"><a href="#src-D1">D1</a> <a href="#src-D3">D3</a></sup></p>
+    </div>
+    <h3>세 단계로 본 20년</h3>
+  <div class="phases">
+    <div class="phase"><div class="when">2016 – 2021</div><div class="what">원격조종 시범</div><p>국내는 무인차량·무인수상정을 시범 획득·개발했고 자율 기능은 연구 단계였다. 같은 시기 미국 DARPA는 무인함, 군집, 지하 탐색 자율 실험을 진행했다.</p></div>
+    <div class="phase"><div class="when">2022 – 2026</div><div class="what">자율·군집 과제 착수</div><p>북한 무인기 침범과 국방혁신 4.0 이후 군집·자율 과제가 지상·해양·공중에서 동시에 시작됐다.</p></div>
+    <div class="phase"><div class="when">2027 – 2036</div><div class="what">반자율 → 분산 자율</div><p>운용자 한 명이 여러 무인체계를 승인하며 운용하고, 이후 군집이 스스로 판단하는 단계가 목표다.</p></div>
+  </div>
+  </div>
+
+  <div class="block">
+    <h2>무엇을, 어디까지 보나</h2>
+    <p class="sub">기본계획은 유·무인 복합 분야에 세 가지 국방전략기술을 둔다. 이 사이트는 그중 ⑥만 다룬다.<sup class="s"><a href="#src-D1">D1</a></sup></p>
+    <div class="scope">
+      <div><b>⑤ 유·무인 협업</b>유인·무인 체계 사이의 정보 교환과 지휘통제<span class="tagline">인접 기술로만 언급</span></div>
+      <div class="on"><b>⑥ 자율 임무수행</b>무인체계가 스스로 임무를 계획·수정하고 이동·비행·운항하는 기술<span class="tagline">분석 대상</span></div>
+      <div><b>⑦ 차세대 워리어 플랫폼</b>전투원 개인장비 첨단화<span class="tagline">범위 밖</span></div>
+    </div>
+    <ul class="dots">
+      <li><b>정의.</b> 실시간 전장상황과 자기 상태(고장, 배터리 등), 탑재 장비, 부여된 임무를 함께 고려해 임무를 계획하고, 과업을 나누고, 경로를 정하는 로봇의 자율 임무수행 기술이다.<sup class="s"><a href="#src-D3">D3</a></sup></li>
+      <li><b>영역.</b> <span class="dom g">지상</span> <span class="dom s">해양</span> <span class="dom a">공중</span>을 같은 비중으로 보고, 해외는 미국 DARPA 과제를 중심으로 비교한다.</li>
+      <li><b>기간.</b> 과거 2016~2026, 미래 2026~2036. 기본계획의 단기(’23~’27)·중기(’28~’32)·장기(’33~’37) 구분을 따른다.</li>
+      <li><b>방법.</b> 기본계획 → 시행계획 → 국방기술기획서 순으로 공식 계획을 따라가고, 보도·해외 자료로 실제 사업 경과를 맞춰 본다.</li>
+      <li><b>자료 원칙.</b> 공개자료만 쓴다. 업무상 알게 된 비공개 정보는 쓰지 않는다.</li>
+    </ul>
+  </div>
+
+  <div class="block">
+    <h2>왜 이 기술인가</h2>
+    <ul class="dots">
+      <li>과목 주제인 AI와 직접 맞닿는다. 기획서의 소요가 규칙 기반에서 강화학습, LLM 기반으로 바뀌어 가는 과정이 그대로 드러난다.<sup class="s"><a href="#src-D3">D3</a></sup></li>
+      <li>기본계획, 시행계획, 국방기술기획서에 모두 독립 항목으로 나와 공식 계획을 끝까지 추적할 수 있다.</li>
+      <li>지상 무인차량, 해군 무인수상정, 군집 드론 등 세 영역 모두 공개 보도가 충분하다.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 과거 10년 -->
+<section class="page" data-page="timeline" hidden>
+  <header>
+    <div class="eyebrow">과거 10년 · 2016 → 2026</div>
+    <h1>무슨 일이 있었나</h1>
+    <p class="lede">왼쪽은 국내, 오른쪽은 해외(미국 DARPA 중심)다. 같은 해에 양쪽에서 무슨 일이 있었는지 나란히 볼 수 있다. 출처 코드를 누르면 자료 아카이브로 이동한다.</p>
+  </header>
+
+  <div class="block">
+    <h2>연표</h2>
+    <div class="filters" role="group" aria-label="영역 필터">
+      <button class="chip" type="button" data-f="all" aria-pressed="true">전체</button>
+      <button class="chip" type="button" data-f="g" aria-pressed="false">지상</button>
+      <button class="chip" type="button" data-f="s" aria-pressed="false">해양</button>
+      <button class="chip" type="button" data-f="a" aria-pressed="false">공중</button>
+      <button class="chip" type="button" data-f="c" aria-pressed="false">공통·정책</button>
+    </div>
+    <div class="tl-head"><div class="l">국내</div><div></div><div class="r">해외</div></div>
+    <div class="tl" id="tl"></div>
+    <p class="small" style="margin-top:12px">영역 필터를 고르면 해당 영역 항목만 진하게 남는다. 국내 항목에는 정책·제도와 사업·과제 구분을 함께 표시했다.</p>
+  </div>
+
+  <div class="block">
+    <h2>자율·군집 과제는 2022년에 몰렸다</h2>
+    <p class="sub">착수 연도별 자율·군집 기술과제 수와 총사업비(억원). 2022년 한 해에 6건, 약 1,511억원이 시작됐다.</p>
+    <div class="chart" id="chart" role="img" aria-label="착수연도별 자율·군집 과제 총사업비"></div>
+    <p class="small">기준: 국방기술기획서 제3장 과제 목록에서 과제명에 ‘자율’ 또는 ‘군집’이 들어가고, 분류가 유·무인 복합 또는 인공지능인 19건. 금액은 기획서에 적힌 총사업비(계획)이며 실제 집행액이 아니다. 2024년이 0건인 것은 이 기준 때문이고, 그해 투자가 없었다는 뜻은 아니다. 2027년(빗금)은 착수 예정이다.<sup class="s"><a href="#src-D3">D3</a></sup></p>
+    <details><summary>과제 19건 목록 보기</summary>
+      <div class="tbl"><table>
+        <thead><tr><th>착수</th><th>과제명</th><th>기간</th><th>총사업비(억원)</th><th>영역</th></tr></thead>
+        <tbody id="taskrows"></tbody>
+      </table></div>
+    </details>
+  </div>
+
+  <div class="block">
+    <h2>예산 여건</h2>
+    <p class="sub">자율 임무수행만 따로 떼어 본 연도별 예산은 공개자료에서 찾지 못했다. 대신 국방 R&amp;D 전체 흐름을 본다.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>구분</th><th>’19</th><th>’20</th><th>’21</th><th>’22</th><th>’23</th></tr></thead>
+      <tbody><tr><td>국방연구개발 예산(억원)</td><td class="n">32,779</td><td class="n">39,725</td><td class="n">43,870</td><td class="n">49,013</td><td class="n">51,523</td></tr></tbody>
+    </table></div>
+    <p class="small">출처: 기본계획 수록 연도별 예산<sup class="s"><a href="#src-D1">D1</a></sup>. 정부안·확정·집행 중 어느 기준인지는 <span class="unk">미확인</span>.</p>
+    <ul class="dots">
+      <li>2026년 국방기술 R&amp;D 예산은 2조 8,398억원으로 전년보다 11.9% 늘었다.<sup class="s"><a href="#src-D2">D2</a></sup></li>
+      <li>같은 해 유·무인복합체계 관련 5개 연구개발사업에 768억원을 투자할 계획이다.<sup class="s"><a href="#src-D2">D2</a></sup></li>
+      <li>2027년 국방예산 정부안은 73조 2,777억원(+8.2%)이고, AI·유무인 복합체계는 4,968억원에서 7,727억원으로 55.5% 늘었다(정부안 기준).<sup class="s"><a href="#src-N21">N21</a></sup> 같은 예산을 다른 매체는 “AI 예산 1,600억→3,610억원”으로 보도했는데, 집계 범위가 달라 두 수치를 합치지 않았다.<sup class="s"><a href="#src-N22">N22</a></sup></li>
+      <li>국회 국방위원회는 2026년 11월 16일 1조 4,189억원 순증으로 수정 의결했고, 드론 무기체계 R&amp;D에 150억원을 더했다. 예결위와 본회의 확정은 아직이다(11.27 기준).<sup class="s"><a href="#src-N23">N23</a></sup></li>
+      <li>기술별 예산은 국회 예산안 검토보고서로 보강할 예정이다(<span class="unk">미확인</span>).</li>
+    </ul>
+  </div>
+
+  <div class="block">
+    <h2>전환점과 성과, 한계</h2>
+    <ul class="dots">
+      <li><b>전환점 ① 2022년 12월.</b> 북한 무인기 5대가 영공을 침범했고, 이후 드론작전사령부 창설 결정과 대응전력 예산 반영이 이어졌다.<sup class="s"><a href="#src-N13">N13</a> <a href="#src-N17">N17</a></sup></li>
+      <li><b>전환점 ② 2023년 상반기.</b> 국방혁신 4.0(3월)과 기본계획(4월)이 AI 기반 유·무인 복합전투체계와 자율 임무수행을 정책 목표로 명문화했다.<sup class="s"><a href="#src-N7">N7</a> <a href="#src-N11">N11</a></sup></li>
+      <li><b>성과.</b> 지상(무인차량), 해양(무인수상정·수중로봇), 공중(군집무인기) 세 영역 모두에서 자율·군집 과제가 시작됐다.<sup class="s"><a href="#src-D3">D3</a></sup></li>
+      <li><b>해외와 비교.</b> 미국 DARPA는 2016~2021년에 이미 무인함 자율항해(Sea Hunter), 300대 이상 군집(OFFSET), 지하 자율탐색(SubT)을 실증했다. 국내 자율·군집 과제가 2022년에 몰린 것과 비교하면 약 5년의 시차가 보인다.<sup class="s"><a href="#src-F8">F8</a> <a href="#src-F9">F9</a> <a href="#src-F10">F10</a> <a href="#src-D3">D3</a></sup></li>
+      <li><b>한계.</b> 다목적무인차량은 2020년 시범 획득 뒤 본사업 업체 선정이 평가 기준 다툼으로 2026년 3월까지 지연됐다.<sup class="s"><a href="#src-N9">N9</a> <a href="#src-N10">N10</a></sup></li>
+    </ul>
+    <div class="draft"><span class="lab">AI 초안 · 직접 수정 필요</span>
+      <p>기술과제는 2022년 전후로 빠르게 늘었지만, 실제 전력화는 해군 무인수상정 등 일부에 그쳤다. 기술이 앞서고 획득이 뒤따르는 구조로 보이며, 병목은 기술 성숙보다 시험평가와 성능 기준, 업체 선정 절차에 있다고 해석할 수 있다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 미래 10년 -->
+<section class="page" data-page="outlook" hidden>
+  <header>
+    <div class="eyebrow">미래 10년 · 2026 → 2036</div>
+    <h1>무엇이 오고, 무엇이 쟁점인가</h1>
+    <p class="lede">공식 계획이 그린 경로를 먼저 보고, 해외 흐름과 비교한 뒤 시나리오와 제언으로 넘어간다.</p>
+  </header>
+
+  <div class="block">
+    <h2>공식 계획이 그린 경로</h2>
+    <p class="sub">기본계획의 목표는 5년 안에 보조·지원 임무, 15년 안에 유·무인 협업 임무, 그 이후에 무인체계 자율 임무다.<sup class="s"><a href="#src-D1">D1</a></sup> 국방기술기획서는 이를 영역별 소요로 쪼갰다.<sup class="s"><a href="#src-D3">D3</a></sup></p>
+    <div class="road">
+      <div></div><div class="hd">단기<small>~’27</small></div><div class="hd">중기<small>’28~’32</small></div><div class="hd">장기<small>’33~’37</small></div>
+      <div class="rl"><span class="dom g">지상</span></div>
+      <div class="cell g" data-p="단기 ~’27">정형 환경에서 규칙 기반 경로계획, 통제장치가 과업을 만들어 할당, 야지 저속 자율주행</div>
+      <div class="cell g" data-p="중기 ’28~’32">비정형 환경 군집 편대주행, 상황에 맞춰 과업 보완, 분산 협업 할당, 험지 고속 자율주행</div>
+      <div class="cell g" data-p="장기 ’33~’37">GPS 거부·미지 환경 경로계획, 스스로 임무 조건 변경, 우발상황 자율 대응, 시가전 자율주행</div>
+      <div class="rl"><span class="dom s">해양</span></div>
+      <div class="cell s" data-p="단기 ~’27">사전학습 기반 단일 임무계획, 단일 무인체계 자율운항</div>
+      <div class="cell s" data-p="중기 ’28~’32">이종 무인체계 상황적응형 계획, 적 의도 추론 기반 반자율 임무 조정, 편대 자율운항</div>
+      <div class="cell s" data-p="장기 ’33~’37">군집·다종 무인체계의 분산 협업 기반 완전 자율 다중 임무</div>
+      <div class="rl"><span class="dom a">공중</span></div>
+      <div class="cell a" data-p="단기 ~’27">강화학습 기반 단일 무인기 임무계획, 단일 자율비행, 시나리오 기반 자동임무</div>
+      <div class="cell a" data-p="중기 ’28~’32">다중 에이전트 강화학습 기반 편대 계획, 군집 실시간 재계획, GPS 거부 환경 비행, 조종사 승인 기반 자동화</div>
+      <div class="cell a" data-p="장기 ’33~’37">다영역 임무계획, 완전 분산 재계획, 군집 자율 의사결정(필요시 사람 개입), 리더 무인기 중심 협업</div>
+    </div>
+    <h3>지금 어디까지 왔나</h3>
+    <p class="muted" style="margin:0">소요 77개 중 이미 확보 단계로 분류된 것(진한 막대)은 13개뿐이고, 나머지는 추가 과제가 필요하다.<sup class="s"><a href="#src-D3">D3</a></sup></p>
+    <div class="cov" role="img" aria-label="영역별 소요: 지상 35개 중 확보 5, 해양 12개 중 확보 4, 공중 30개 중 확보 4">
+      <div class="row g"><span class="dom g">지상</span><div class="tr"><span class="own" style="width:calc(5/35*100%)"></span><span class="need" style="width:calc(30/35*100%)"></span></div><span class="v num">35개 중 5개</span></div>
+      <div class="row s"><span class="dom s">해양</span><div class="tr" style="width:calc(12/35*100%)"><span class="own" style="width:calc(4/12*100%)"></span><span class="need" style="width:calc(8/12*100%)"></span></div><span class="v num">12개 중 4개</span></div>
+      <div class="row a"><span class="dom a">공중</span><div class="tr" style="width:calc(30/35*100%)"><span class="own" style="width:calc(4/30*100%)"></span><span class="need" style="width:calc(26/30*100%)"></span></div><span class="v num">30개 중 4개</span></div>
+    </div>
+    <p class="small">영역별 수치는 기획서 표를 작성자가 직접 센 값이다. 원문과 다시 대조해야 한다.</p>
+    <h3>이미 발표된 계획</h3>
+    <ul class="dots">
+      <li>2030년까지 저가 소모성 드론 2만 대 이상을 확보하고, 장거리 자폭무인기(K-LUCAS)를 2030년 이전에 배치한다. <sup class="s"><a href="#src-N14">N14</a></sup></li>
+      <li>국방드론본부가 2026년 11월 2일 창설됐다. 드론작전사령부의 작전 기능은 각 군으로 넘기고, 본부는 드론·대드론 전투발전, 소요기획, 획득지원, 민군협력을 맡는다.<sup class="s"><a href="#src-N24">N24</a></sup></li>
+      <li>2027년 정부안에서 AI·유무인 복합체계 예산은 7,727억원, 드론·대드론은 8,061억원이다(국회 확정 전).<sup class="s"><a href="#src-N21">N21</a> <a href="#src-N23">N23</a></sup></li>
+      <li>예비군 드론봇 부대를 2027년 10개, 2030년 100개로 늘릴 계획이다(보도 기준).<sup class="s"><a href="#src-N25">N25</a></sup></li>
+      <li>국산 수직이착륙 정찰무인기에 2027~2036년 2조 1,600억원을 투입할 계획이다(보도 기준).<sup class="s"><a href="#src-N16">N16</a></sup></li>
+      <li>해군은 12m급 정찰용 무인수상정 2척을 2027년까지 개발하고, 전투용 무인수상정 개념설계를 마쳤다.<sup class="s"><a href="#src-N18">N18</a> <a href="#src-N20">N20</a></sup></li>
+      <li>최소 성능으로 먼저 배치하고 나중에 성능을 높이는 「국방첨단전력사업법」이 여야 공동 발의로 추진 중이다(보도 기준).<sup class="s"><a href="#src-N16">N16</a></sup></li>
+    </ul>
+  </div>
+
+  <div class="block">
+    <h2>해외는 어디까지 갔나</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>국가</th><th>무슨 일</th><th>시사점</th><th>출처</th></tr></thead>
+      <tbody>
+        <tr><td>미국</td><td>자율무기 지침(DoDD 3000.09) 개정. 무력 사용에 “적절한 수준의 인간 판단”을 요구하고, 개발·배치 전 고위급 검토를 의무화했다(2023.1).</td><td>자율 수준별 승인 절차</td><td class="code"><a href="#src-F1">F1</a></td></tr>
+        <tr><td>미국</td><td>Replicator로 2년 안에 소모성 자율체계 수천 대 배치를 목표로 했고(2023.8), 이를 흡수한 DAWG가 FY27에 약 550억 달러를 요청했다. 의회 3개 위원회는 이 중 재량예산 10억 달러만 반영했다(2026.6~9 기준).</td><td>소모성 자율체계 대량 획득, 다만 예산은 의회에서 크게 깎임</td><td class="code"><a href="#src-F2">F2</a> <a href="#src-F6">F6</a> <a href="#src-F20">F20</a></td></tr>
+        <tr><td>미국</td><td>국방장관이 4성 장군이 지휘하는 자율전쟁사령부(AutoWarCom) 창설을 발표했다(2026.9.30). 군에 준하는 권한을 갖고 자율·로봇 전력을 전군으로 확산하는 조직이다.</td><td>자율체계 전담 지휘조직</td><td class="code"><a href="#src-F21">F21</a></td></tr>
+        <tr><td>미국</td><td>AI가 조종한 X-62A가 유인 F-16과 근접공중전을 벌였다(2023.9).</td><td>공중 자율비행 실기체 검증</td><td class="code"><a href="#src-F3">F3</a></td></tr>
+        <tr><td>영국</td><td>전략방위검토(2025.6)에서 유인 20·재사용 무인 40·소모성 40의 전력 구성을 제시하고, 무인 자율체계에 40억 파운드를 배정했다.</td><td>전력 구조 자체를 무인 중심으로</td><td class="code"><a href="#src-F7">F7</a></td></tr>
+        <tr><td>우크라이나</td><td>무인수상정 Magura V5로 러시아 상륙함을 격침했다(2024.2).</td><td>저가 해양 무인체계의 실전 효과</td><td class="code"><a href="#src-N18">N18</a></td></tr>
+      </tbody>
+    </table></div>
+    <p class="small">NATO DIANA, 일본, 이스라엘 동향은 <span class="unk">미확인</span>(보강 예정).</p>
+  </div>
+
+  <div class="block">
+    <h2>DARPA는 무엇을 먼저 시험했나</h2>
+    <p class="sub">미국 국방고등연구계획국(DARPA)의 자율 관련 과제를 영역별로 정리했다. 국내 기획서의 중·장기 소요 상당수가 DARPA가 이미 실증한 내용과 겹친다.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>영역</th><th>과제</th><th>기간·주요 실증</th><th>국내 기획서의 대응 소요</th><th>출처</th></tr></thead>
+      <tbody>
+        <tr><td><span class="dom g">지상</span></td><td><b>RACER</b><br><span class="muted">험지 고속 자율주행</span></td><td>2023.3 무인 차량 12대로 55회·246마일 주행, 2023 가을 최고 30mph·야간 주행, 2024.4 2단계(12톤 궤도차량 추가)</td><td>험지 고속 자율주행(중기)</td><td class="code"><a href="#src-F13">F13</a> <a href="#src-F14">F14</a></td></tr>
+        <tr><td><span class="dom g">지상</span></td><td><b>SubT Challenge</b><br><span class="muted">지하·미지 환경 자율탐색</span></td><td>2018 시작, 2021.9 결선(11개국 참가, 상금 500만 달러)</td><td>GPS 거부·미지 환경 경로계획(장기)</td><td class="code"><a href="#src-F10">F10</a></td></tr>
+        <tr><td><span class="dom c">공통</span></td><td><b>OFFSET</b><br><span class="muted">도심 군집 전술</span></td><td>2017 시작, 2021.12 최종 실험에서 지상·공중 플랫폼 300대 이상 운용</td><td>이종군집 편대·분산 과업할당(중·장기)</td><td class="code"><a href="#src-F9">F9</a></td></tr>
+        <tr><td><span class="dom s">해양</span></td><td><b>ACTUV (Sea Hunter)</b><br><span class="muted">무인함 장기 자율항해</span></td><td>2016.10 해상 자율 시험 시작, 2018.1 해군연구청(ONR) 이관</td><td>단일 무인체계 자율운항(단기)</td><td class="code"><a href="#src-F8">F8</a></td></tr>
+        <tr><td><span class="dom s">해양</span></td><td><b>NOMARS</b><br><span class="muted">승조원 공간 없는 무인함</span></td><td>2020 착수, 2025.2 USX-1 Defiant(240톤) 진수, 1년간 해상 신뢰도 90% 목표</td><td>군집·다종 완전 자율 임무(장기)</td><td class="code"><a href="#src-F16">F16</a></td></tr>
+        <tr><td><span class="dom s">해양</span></td><td><b>Manta Ray</b><br><span class="muted">장기 체류 무인잠수정</span></td><td>2024.2~3 실물 크기 시제 수중 시험</td><td>수중 무인체계 자율 임무(중·장기)</td><td class="code"><a href="#src-F15">F15</a></td></tr>
+        <tr><td><span class="dom a">공중</span></td><td><b>ACE · AIR</b><br><span class="muted">AI 공중전 자율</span></td><td>2020.8 가상 공중전 AI 5:0 승리, 2023.9 X-62A 실기체 공중전, 2024 가시거리 밖(BVR) 다기 공중전 AIR 1단계</td><td>다중 에이전트 강화학습 편대 계획(중기)</td><td class="code"><a href="#src-F12">F12</a> <a href="#src-F3">F3</a> <a href="#src-F18">F18</a></td></tr>
+        <tr><td><span class="dom a">공중</span></td><td><b>ALIAS</b><br><span class="muted">유인 헬기 자율비행 개조</span></td><td>2022 블랙호크 무인 비행, 2026.3 자율비행 H-60Mx를 육군에 이관(승무원 축소·완전 자율비행 시험 예정)</td><td>유·무인 겸용 자율비행(연계 소요 <span class="unk">미확인</span>)</td><td class="code"><a href="#src-F19">F19</a></td></tr>
+        <tr><td><span class="dom a">공중</span></td><td><b>Gremlins</b><br><span class="muted">회수·재사용 무인기</span></td><td>2021.10 C-130으로 X-61 무인기 공중 회수, 24시간 내 재비행</td><td>재사용 무인기 운용(연계 소요 <span class="unk">미확인</span>)</td><td class="code"><a href="#src-F11">F11</a></td></tr>
+        <tr><td><span class="dom c">공통</span></td><td><b>ASIMOV</b><br><span class="muted">자율무기 윤리 평가</span></td><td>2024.12 7개 기관과 계약, 자율무기 사용 사례의 윤리적 난이도를 정량화하는 기준 개발</td><td>대응 소요 없음</td><td class="code"><a href="#src-F17">F17</a></td></tr>
+        <tr><td><span class="dom c">공통</span></td><td><b>Unison</b> <span class="muted">(신규)</span><br><span class="muted">통신 열악 환경 협업 자율</span></td><td>2026.11 공고. 통신이 끊기거나 제한될 때 팀의 전술·역할·정보교환을 함께 조정</td><td>이종군집 편대·분산 과업할당(중·장기)</td><td class="code"><a href="#src-F22">F22</a></td></tr>
+      </tbody>
+    </table></div>
+    <p class="small">대응 소요는 국방기술기획서 「06. 자율 임무수행」 소요와 내용이 가까운 것을 작성자가 짝지은 것이다.<sup class="s"><a href="#src-D3">D3</a></sup></p>
+  </div>
+
+  <div class="block">
+    <h2>시나리오</h2>
+    <div class="draft"><span class="lab">AI 초안 · 직접 수정 필요</span>
+      <div class="cards">
+        <div class="card"><div class="t">A. 계획대로</div><div class="pre">전제: 예산 비중 유지, 실증평가 정착</div><p>2032년까지 운용자 한 명이 여러 무인체계를 승인하며 다루는 반자율 체계가 세 영역에 배치되고, 2036년 전후 군집 자율 임무 시범운용에 들어간다.</p></div>
+        <div class="card"><div class="t">B. 지연·축소</div><div class="pre">전제: 성능 기준 다툼, 시험평가 병목</div><p>다목적무인차량 같은 지연이 반복돼 과제 성과가 전력화로 이어지지 못하고, 해외 구매 의존이 커진다.</p></div>
+        <div class="card"><div class="t">C. 소모성·민간 주도</div><div class="pre">전제: 신속획득 법제화, 민간 AI 활용 확대</div><p>고성능 소수 체계보다 저가 대량 드론이 먼저 깔리고, 자율 기능은 소프트웨어 업데이트로 단계적으로 붙는다.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <h2>쟁점</h2>
+    <div class="issues">
+      <div class="issue"><b>사람은 어디까지 개입하나</b><p>기획서 장기 소요는 사람 개입을 최소화하는 것이 목표지만, 자율 수준별 승인·책임 기준은 국내 지침에 아직 없다.<sup class="s"><a href="#src-D3">D3</a> <a href="#src-F1">F1</a></sup></p></div>
+      <div class="issue"><b>자율 기능을 어떻게 시험하나</b><p>항목별 합격 판정 방식은 자율 기능 검증에 맞지 않아, 군이 직접 운용해 평가하는 단계별 실증평가로 바꾸는 중이다.<sup class="s"><a href="#src-D2">D2</a></sup></p></div>
+      <div class="issue"><b>획득 절차가 따라오나</b><p>성능 기준 해석을 둘러싼 다툼이 사업을 멈춘 사례가 이미 있다.<sup class="s"><a href="#src-N10">N10</a></sup></p></div>
+      <div class="issue"><b>윤리 기준은 누가 만드나</b><p>DARPA는 자율무기 윤리를 정량 평가하는 ASIMOV를 2024년에 시작했지만, 국내 기획서에는 대응 소요가 없다.<sup class="s"><a href="#src-F17">F17</a> <a href="#src-D3">D3</a></sup></p></div>
+      <div class="issue"><b>GPS·통신이 끊기면</b><p>GPS 거부·통신 두절 환경 소요는 대부분 중·장기 미확보 상태다.<sup class="s"><a href="#src-D3">D3</a></sup></p></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <h2>제언</h2>
+    <p class="sub">2027년 시행계획이나 차기 기본계획(2028~)에 반영할 내용</p>
+    <div class="draft"><span class="lab">AI 초안 · 직접 수정 필요</span>
+      <ul class="dots">
+        <li><b>자율 수준별 인간 통제 원칙을 차기 기본계획에 명시한다.</b> 근거: 미국의 고위급 검토 제도<sup class="s"><a href="#src-F1">F1</a></sup>, 기획서 장기 소요의 사람 개입 최소화 목표<sup class="s"><a href="#src-D3">D3</a></sup></li>
+        <li><b>자율 기능에 단계별 실증평가를 표준으로 적용하고, 워게임 기반 임무계획 검증 기술을 시험 도구로 쓴다.</b> 근거: 시행계획의 실증평가 전환<sup class="s"><a href="#src-D2">D2</a></sup>, 기획서의 워게임 검증 소요<sup class="s"><a href="#src-D3">D3</a></sup></li>
+        <li><b>소프트웨어 중심 무기체계의 성능 기준을 ‘최대 성능’보다 ‘업데이트 가능성’ 중심으로 바꾼다.</b> 근거: 다목적무인차량 평가 다툼<sup class="s"><a href="#src-N10">N10</a></sup>, 시행계획의 SW 업그레이드 체계 전환<sup class="s"><a href="#src-D2">D2</a></sup></li>
+      </ul>
+    </div>
+  </div>
+
+</section>
+
+<!-- 자료 아카이브 -->
+<section class="page" data-page="archive" hidden>
+  <header>
+    <div class="eyebrow">자료 아카이브</div>
+    <h1>수집한 공개자료</h1>
+    <p class="lede">정부 문서, 국내 보도, 해외 자료를 한곳에 모았다. 검색어나 분류, 연도로 걸러볼 수 있다.</p>
+  </header>
+  <div class="block">
+    <div class="ar-ctl">
+      <input id="q" type="search" placeholder="검색어 (예: 무인수상정, Replicator, 2023)" aria-label="검색">
+      <select id="fc" aria-label="분류"><option value="">전체 분류</option><option>정부 공식 문서</option><option>뉴스·전문매체</option><option>정책 브리핑</option><option>해외</option></select>
+      <select id="fy" aria-label="연도"><option value="">전체 연도</option></select>
+    </div>
+    <div class="count" id="cnt"></div>
+    <div class="tbl"><table>
+      <thead><tr><th>코드</th><th>날짜</th><th>제목 · 기관</th><th>핵심 내용</th></tr></thead>
+      <tbody id="arrows"></tbody>
+    </table></div>
+  </div>
+</section>
+
+<!-- AI 활용 기록 -->
+<section class="page" data-page="method" hidden>
+  <header>
+    <div class="eyebrow">방법론 · AI 활용 기록</div>
+    <h1>AI를 어디에 썼고, 무엇을 고쳤나</h1>
+    <p class="lede">어느 단계에 어떤 AI를 썼는지, 사람이 무엇을 확인했는지, AI 결과에서 찾아 고친 오류를 남긴다.</p>
+  </header>
+  <div class="draft" style="margin-top:0"><span class="lab">작성자 보완 필요</span><p>아래는 Claude 작업 기록을 바탕으로 한 초안이다. 같은 질문을 Gemini나 ChatGPT에 던져 비교한 결과와, 작성자가 직접 고친 내용을 추가해야 한다(안내문 8장 3·5항).</p></div>
+
+  <div class="block">
+    <h2>단계별 활용</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>단계</th><th>AI</th><th>한 일</th><th>사람이 확인한 것</th></tr></thead>
+      <tbody>
+        <tr><td>문서 분석</td><td>Claude</td><td>기본계획·시행계획·기술기획서(455쪽) 텍스트를 뽑고, 자율 임무수행 소요 77개와 관련 과제를 골라 집계</td><td>집계값을 원문 표와 대조(진행 중)</td></tr>
+        <tr><td>자료 탐색</td><td>Claude 웹 검색</td><td>국내 보도와 해외 정책 자료를 찾아 날짜·수치 추출</td><td>기사 원문에서 날짜·수치 재확인</td></tr>
+        <tr><td>구조화</td><td>Claude</td><td>연표, 아카이브, 로드맵 표 작성</td><td>출처 코드 연결 확인</td></tr>
+        <tr><td>웹사이트</td><td>Claude 아티팩트</td><td>HTML/CSS/JS 단일 파일 사이트 제작</td><td>링크·필터 동작 확인</td></tr>
+        <tr><td>해석·제언</td><td>(작성자)</td><td>AI 초안은 주황색 상자로 구분</td><td>최종 문장은 작성자가 작성</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="block">
+    <h2>대표 프롬프트</h2>
+    <ul class="dots">
+      <li>“국방기술기획서에서 국방전략기술 06 자율 임무수행의 기술개발소요를 지상·해양·공중별로 단기·중기·장기와 확보 여부(●/○)로 정리해줘”</li>
+      <li>“다음 기사들을 읽고 날짜, 수치, 사업명만 원문 인용과 함께 뽑아줘. 페이지가 열리지 않으면 그렇다고 표시해”</li>
+      <li>“안내문의 6개 페이지 요건에 맞춰 단일 HTML 웹사이트를 만들고, 모든 사실 문장에 출처 코드를 달아줘”</li>
+    </ul>
+  </div>
+
+  <div class="block">
+    <h2>AI 결과에서 찾아 고친 오류</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>#</th><th>무엇이 틀렸나</th><th>어떻게 처리했나</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>NOMARS 진수 기사의 게재일 표기(04/03/2025)가 4월 3일인지 3월 4일인지 모호했다.</td><td>페이지 메타데이터(2025-03-04)와 본문(“2월 진수”)을 대조해 2025년 3월 4일로 기록(<a href="#src-F16">F16</a>)</td></tr>
+        <tr><td>2</td><td>북한 무인기 대응 예산이 한 기사 안에서 제목은 5,600억원, 본문은 5,500억원이었다.</td><td>수치는 인용하지 않고 사건 서술에만 사용(<a href="#src-N17">N17</a>)</td></tr>
+        <tr><td>3</td><td>웹 요약 도구가 실제로 있는 기사(HR-셰르파)를 “해당 기사 없음”으로 잘못 보고했다.</td><td>원문을 직접 확인해 사용(<a href="#src-N8">N8</a>)</td></tr>
+        <tr><td>4</td><td>기사 URL에 찍힌 날짜(2026.10.4)와 실제 게재일(2026.10.7)이 달랐다.</td><td>게재일 기준으로 기록(<a href="#src-N16">N16</a>)</td></tr>
+        <tr><td>5</td><td>영역별 소요 수(지상 35·해양 12·공중 30)는 PDF 텍스트 자동 집계라 표 경계를 잘못 읽었을 수 있다.</td><td>“작성자 집계, 재확인 필요”로 표시</td></tr>
+        <tr><td>6</td><td>2027년 국방 AI 예산이 매체마다 7,727억원과 3,610억원으로 달랐다.</td><td>두 기사를 대조해 집계 범위 차이(AI·유무인 복합체계 전체 vs 국방인공지능 사업)임을 확인하고 범위를 밝혀 따로 표기(<a href="#src-N21">N21</a> <a href="#src-N22">N22</a>)</td></tr>
+        <tr><td>7</td><td>검색 결과 제목에 “자율전쟁사령부 2027년 10월 목표”가 있었으나 해당 기사 원문을 열 수 없었다.</td><td>원문 확인이 안 된 목표 시점은 싣지 않고, 확인된 발표 내용만 사용(<a href="#src-F21">F21</a>)</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="block">
+    <h2>보안 원칙</h2>
+    <ul class="dots">
+      <li>비밀·대외비·업무상 알게 된 정보는 AI에 넣지 않았고 분석에도 쓰지 않았다.</li>
+      <li>국방기술기획서는 공개용 일반본만 썼다.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 출처 -->
+<section class="page" data-page="sources" hidden>
+  <header>
+    <div class="eyebrow">출처 · 참고문헌</div>
+    <h1>참고한 자료 전체</h1>
+    <p class="lede">기관, 문서명, 날짜, URL 순으로 적었다. 확인하지 못한 정보는 ‘미확인’으로 표시했다.</p>
+  </header>
+  <div class="block"><ol class="refs" id="refs"></ol></div>
+</section>
+
+</main>
+
+<script>
+const SRC=[
+ {id:"D1",c:"정부 공식 문서",d:"2023-04-19",o:"국방부(국가과학기술자문회의 심의)",t:"2023~2037 국방과학기술혁신 기본계획(안)",s:"10대 분야 30개 국방전략기술 지정, ⑥ 자율 임무수행 포함. 개발목표 5년/15년/15년~ 제시",u:""},
+ {id:"D2",c:"정부 공식 문서",d:"2026-05",o:"방위사업청",t:"2026년 국방과학기술혁신 시행계획",s:"AI·무인 신규과제 50% 이상, 유무인복합 5개 사업 768억원, SW 업그레이드 체계 전환, 단계별 실증평가",u:""},
+ {id:"D3",c:"정부 공식 문서",d:"2026",o:"방위사업청",t:"’26-’40 국방기술기획서(일반본)",s:"자율 임무수행 기술개발소요 77개(단·중·장기, ●/○), 국방기술과제 목록·과제카드",u:""},
+ {id:"N7",c:"뉴스·전문매체",d:"2023-03-03",o:"경향신문",t:"군, ‘킬웹’으로 킬체인 강화···북한의 핵·미사일 위협 대응",s:"국방혁신 4.0 기본계획 재가, AI 기반 유·무인 복합전투체계, ’24년부터 시범부대",u:"https://www.khan.co.kr/article/202303031607001/amp"},
+ {id:"N8",c:"뉴스·전문매체",d:"2024-06-18",o:"뉴시스",t:"현대로템, 다목적 무인차량 4세대 HR-셰르파 공개",s:"’20.12 신속시범획득사업 수주, ’21.6 시제 2대 육군 인도 후 6개월 시범운용",u:"https://www.newsis.com/view/NISX20240618_0002776812"},
+ {id:"N9",c:"뉴스·전문매체",d:"2025-10-06",o:"뉴시스",t:"‘사업 재개만 기다린다’…다목적무인차 누가 맡나",s:"사업자 선정 약 1년 지연, 1단계 약 500억원 규모",u:"https://mobile.newsis.com/view/NISX20250926_0003345064"},
+ {id:"N10",c:"뉴스·전문매체",d:"2026-03-19",o:"머니투데이방송",t:"‘한화에어로vs현대로템’…다목적무인차량사업 놓고 갈등 점화",s:"’24.4 입찰 개시(496억원), 최대성능 평가 참여 갈등, 아미타이거 4.0 핵심 사업",u:"https://news.mtn.co.kr/news-detail/2026031917431132436"},
+ {id:"N11",c:"뉴스·전문매체",d:"2023-04-19",o:"아주경제",t:"2027년까지 국방 R&D 비중 10%까지 올린다",s:"기본계획 확정, 국방R&D 비중 ’27년 10% 목표, ’21.11 TF 구성",u:"https://www.ajunews.com/view/20230419133240913"},
+ {id:"N12",c:"뉴스·전문매체",d:"2023-07-04",o:"뉴스서울",t:"방위사업청, 국방혁신 4.0을 실현하는 ‘국방전략기술 설명회’ 가져",s:"2023 국방기술기획 발전포럼, 30개 국방전략기술 설명",u:"https://newsseoul.co.kr/news/view/1065604809082474"},
+ {id:"N13",c:"뉴스·전문매체",d:"2023-03-09",o:"뉴데일리",t:"드론작전사령부 7월 창설 가닥… 킬러드론·스텔스무인기 단계적 확보",s:"’22.12.26 북 무인기 침범 계기, 드론사 창설 계획",u:"https://www.newdaily.co.kr/site/data/html/2023/03/09/2023030900179.amp.html"},
+ {id:"N14",c:"뉴스·전문매체",d:"2026-06-26",o:"세계일보(연합뉴스)",t:"軍, 장거리 자폭무인기 전력화…드론사→국방드론본부 개편",s:"’30년까지 소모성 드론 2만 대 이상, K-LUCAS ’30년 이전 배치, AI 군집드론",u:"https://www.segye.com/newsView/20260626508032"},
+ {id:"N15",c:"정책 브리핑",d:"2022-12-28",o:"대한민국 정책브리핑(국방부)",t:"내년부터 5년간 국방비 331조 투입…무인기 확충·KTSSM 전력화",s:"’23~’27 국방중기계획, AI 기반 유·무인 복합전투체계 발전",u:"https://www.korea.kr/news/policyNewsView.do?newsId=148909908"},
+ {id:"N16",c:"뉴스·전문매체",d:"2026-10-07",o:"파이낸셜뉴스",t:"“K방산 이대론 5년 내 저문다”..AI 무인화, 민관 협력 속도전",s:"수직이착륙 정찰무인기 ’27~’36 2조1,600억원, 국방첨단전력사업법 공동 발의",u:"https://www.fnnews.com/news/202610041701032081"},
+ {id:"N17",c:"뉴스·전문매체",d:"2022-12-28",o:"서울신문",t:"北무인기 대응전력 확보에 5년간 5600억 투입",s:"북 무인기 대응전력 중기계획 반영(제목·본문 금액 불일치 → 수치 미인용)",u:"https://m.seoul.co.kr/news/2022/12/28/20221228500076"},
+ {id:"N18",c:"뉴스·전문매체",d:"2026-09-05",o:"머니투데이",t:"“명중이요” 6발 모두 정확하게 꽂혔다...무섭게 진화한 ‘바다의 칼’",s:"우크라이나 Magura V5 상륙함 격침(’24.2), 12m급 정찰 USV 2척 ’27년까지 개발 계약(’24)",u:"https://www.mt.co.kr/article/2026090414302190354"},
+ {id:"N19",c:"뉴스·전문매체",d:"2023-11-13",o:"파이낸셜뉴스",t:"해군, 유·무인 복합전투체계 ‘네이비 씨 고스트’ 구축 강화",s:"’23.6.8 부산 유·무인 상륙 시연, 해검-Ⅲ 해상 성능시험",u:"https://www.fnnews.com/news/202311121908005947"},
+ {id:"N20",c:"뉴스·전문매체",d:"2025-04-22",o:"스마트투데이",t:"HD현대중, ‘전투용 무인수상정(USV)’ 시대 연다",s:"해군 전투용 무인수상정 개념설계 사업 수주(’25.4~12)",u:"https://www.smarttoday.co.kr/ko-kr/articles/78847"},
+ {id:"F1",c:"해외",d:"2023-01-25",o:"DefenseScoop",t:"Pentagon updates guidance for development, fielding and employment of autonomous weapon systems",s:"DoDD 3000.09 개정, 적절한 수준의 인간 판단, 고위급 검토",u:"https://defensescoop.com/2023/01/25/pentagon-updates-guidance-for-development-fielding-and-employment-of-autonomous-weapon-systems/"},
+ {id:"F2",c:"해외",d:"2023-08-28",o:"Defense News",t:"Pentagon unveils ‘Replicator’ drone program to compete with China",s:"2년 내 수천 대 소모성 자율체계 배치 목표",u:"https://www.defensenews.com/pentagon/2023/08/28/pentagon-unveils-replicator-drone-program-to-compete-with-china/"},
+ {id:"F3",c:"해외",d:"2024-04-19",o:"Defense News",t:"US Air Force stages dogfights with AI-flown fighter jet",s:"X-62A, ’23.9 유인 F-16과 첫 AI 근접공중전",u:"https://www.defensenews.com/air/2024/04/19/us-air-force-stages-dogfights-with-ai-flown-fighter-jet/"},
+ {id:"F6",c:"해외",d:"2026-04-21",o:"Breaking Defense",t:"Pentagon officials broadly detail $55 billion drone plan under DAWG",s:"DAWG가 Replicator 흡수, FY27 약 550억 달러 요청",u:"https://breakingdefense.com/2026/04/pentagon-officials-broadly-detail-55-billion-drone-plan-under-dawg/"},
+ {id:"F7",c:"해외",d:"2025-06-03",o:"Army Technology",t:"UK MoD pledge £5bn towards drones and lasers",s:"SDR 20-40-40 전력 구성, 무인 자율체계 40억 파운드",u:"https://www.army-technology.com/news/uk-mod-pledge-5bn-towards-drones-and-lasers/"},
+ {id:"F8",c:"해외",d:"2018-01-30",o:"DARPA",t:"ACTUV “Sea Hunter” Prototype Transitions to Office of Naval Research",s:"무인함 Sea Hunter 2016.10 해상 자율 시험 시작, 2018.1 ONR 이관(MDUSV)",u:"https://www.darpa.mil/news/2018/sea-hunter-prototype"},
+ {id:"F9",c:"해외",d:"2021-12-09",o:"DARPA",t:"OFFSET Swarms Take Flight in Final Field Experiment",s:"2017 시작, 6차 최종 실험에서 지상·공중 플랫폼 300대 이상 군집 운용",u:"https://www.darpa.mil/news/2021/offset-swarms-take-flight"},
+ {id:"F10",c:"해외",d:"2021-09-24",o:"DARPA",t:"Team CERBERUS and Team Dynamo Win DARPA Subterranean Challenge Final Event",s:"2018 시작한 지하 자율탐색 경연 결선, 11개국 참가, 상금 500만 달러",u:"https://www.darpa.mil/news/2021/subterranean-challenge-winners"},
+ {id:"F11",c:"해외",d:"2021-11-05",o:"DARPA",t:"Gremlins Program Demonstrates Airborne Recovery",s:"2021.10 C-130으로 X-61 무인기 공중 회수, 24시간 내 재비행",u:"https://www.darpa.mil/news/2021/gremlins-airborne-recovery"},
+ {id:"F12",c:"해외",d:"2020-08-21",o:"Defense News",t:"AI algorithm defeats human fighter pilot in simulated dogfight",s:"DARPA ACE AlphaDogfight Trials, AI가 F-16 조종사에 5:0 승리(가상)",u:"https://www.defensenews.com/artificial-intelligence/2020/08/21/ai-algorithm-defeats-human-fighter-pilot-in-simulated-dogfight/"},
+ {id:"F13",c:"해외",d:"2023-04-11",o:"DARPA",t:"RACER's Off-Road Autonomous Vehicles Teams Navigate Third Test",s:"2023.3 완전 무인 차량 12대로 55회·246마일 험지 주행, 1단계 완료",u:"https://www.darpa.mil/news/2023/off-road-autonomous-vehicles"},
+ {id:"F14",c:"해외",d:"2024-04-23",o:"DARPA",t:"RACER Speeds Into a Second Phase With Robotic Fleet Expansion",s:"12톤 궤도형 플랫폼 추가, 2023 가을 최고 30mph·야간 무인 주행",u:"https://www.darpa.mil/news/2024/racer-second-phase"},
+ {id:"F15",c:"해외",d:"2024-05-01",o:"DARPA",t:"Manta Ray UUV Prototype Completes In-Water Testing",s:"2024.2~3 장기 체류 무인잠수정 실물 크기 시제 수중 시험",u:"https://www.darpa.mil/news/2024/manta-ray-uuv-prototype"},
+ {id:"N21",c:"뉴스·전문매체",d:"2026-09-03",o:"인공지능신문",t:"2027년 국방예산 73조원 돌파, 역대 최대… AI·유무인체계에 7,727억원 투입",s:"정부안 73조2,777억원(+8.2%), AI·유무인 복합체계 4,968억→7,727억원(+55.5%), 드론·대드론 6,788억→8,061억원",u:"https://www.aitimes.kr/news/articleView.html?idxno=41743"},
+ {id:"N22",c:"뉴스·전문매체",d:"2026-09-01",o:"뉴스핌",t:"[2027 예산안] 'KF-21 후속 양산·핵잠 착수' 73조 국방예산… AI·드론에 돈 몰린다",s:"AI 예산 1,600억→3,610억원(+125.6%, 국방인공지능 사업 기준, N21과 집계 범위 다름), 대드론 시설 지원체계 291억원 신규",u:"https://www.newspim.com/news/view/20260901000947"},
+ {id:"N23",c:"뉴스·전문매체",d:"2026-11-21",o:"데일리타임즈",t:"국회 국방위, 2027년 국방예산 수정 의결… KF-21 양산에 3000억 증액",s:"’26.11.16 국방위 의결, 순증 1조4,189억원, 드론 무기체계 R&D +150억원. 예결위·본회의 남음",u:"https://www.dailyt.co.kr/newsView/dlt202611210016"},
+ {id:"N24",c:"정책 브리핑",d:"2026-11-02",o:"대한민국 정책브리핑(국방부)",t:"국방부, '국방드론본부' 창설…미래전 무인전투체계 발전 가속",s:"’26.11.2 포천 창설, 드론작전사령부 작전 기능·전력은 각 군 이관, 전투발전·소요기획·획득지원·민군협력 담당",u:"https://www.korea.kr/news/policyNewsView.do?newsId=148974771"},
+ {id:"N25",c:"뉴스·전문매체",d:"2026-11-27",o:"파이낸셜뉴스",t:"병력 절벽 뚫는 '예비군 드론봇 부대', 2030년까지 100개로 늘린다",s:"72사단 드론봇중대 시범 운영, ’27년 10개 → ’30년 100개",u:"https://www.fnnews.com/news/202611271542298854"},
+ {id:"F16",c:"해외",d:"2025-03-04",o:"Naval News",t:"Serco, DARPA Launch NOMARS USX-1 Defiant",s:"2020 착수한 NOMARS, 승조원 공간 없는 240톤 무인함 2025.2 진수",u:"https://www.navalnews.com/naval-news/2025/03/serco-darpa-launch-nomars-usx-1-defiant/"},
+ {id:"F17",c:"해외",d:"2024-12-19",o:"DARPA",t:"DARPA exploring ways to assess ethics for autonomous weapons",s:"ASIMOV 7개 기관 계약, 자율무기 윤리 난이도 정량 평가 기준 개발",u:"https://www.darpa.mil/news/2024/asimov-approaches"},
+ {id:"F18",c:"해외",d:"2024-09-14",o:"The Aviationist",t:"DARPA Awards BAE Systems $4 Million for Autonomous Beyond Visual Range Air Combat Program",s:"DARPA AIR(가시거리 밖 다기 공중전 자율) 1단계 계약",u:"https://theaviationist.com/2024/09/14/darpa-awards-bae-systems-4-million-for-autonomous-beyond-visual-range-air-combat-program/"},
+ {id:"F19",c:"해외",d:"2026-03-20",o:"DARPA",t:"DARPA-developed autonomous helicopter technology transitions to U.S. Army",s:"ALIAS 과제 결과, MATRIX 자율비행 H-60Mx 블랙호크를 육군에 인도. 다음 단계는 승무원 축소·완전 자율비행",u:"https://www.darpa.mil/news/2026/uh-60mx-black-hawk-army"},
+ {id:"F20",c:"해외",d:"2026-09-09",o:"Defense-Aerospace.com",t:"DAWG Asked for $54.6B. Three Committees Wrote Down $1B",s:"FY27 DAWG 요청 546억 달러(재량 10억+의무 536억) 중 하원·상원 군사위와 하원 세출위는 재량 10억 달러만 반영",u:"https://www.defense-aerospace.com/dawg-54b-requested-1b-written-down/"},
+ {id:"F21",c:"해외",d:"2026-09-30",o:"Military Times",t:"Hegseth announces new four-star command for autonomous warfare",s:"4성 장군이 지휘하는 자율전쟁사령부(AutoWarCom) 창설 발표, 과도기 조직 Project Agincourt",u:"https://www.militarytimes.com/news/your-military/2026/09/30/hegseth-announces-new-four-star-command-for-autonomous-warfare/"},
+ {id:"F22",c:"해외",d:"2026-11-02",o:"DARPA",t:"Unison (Strategic Technology Office)",s:"통신이 극도로 제한된 환경에서 팀의 의사결정·통신을 함께 조정하는 협업 자율 연구. 공고일은 입찰정보 사이트(techbids) 기준",u:"https://www.darpa.mil/research/programs/unison"}
+];
+const TL=[
+ {y:2016,d:"’15~",side:"dom",k:"prj",m:"s",x:"무인수상정 ‘해검’ 시리즈 개발 시작(LIG넥스원)",s:["N16"]},
+ {y:2016,d:"’16. 10.",side:"ovs",m:"s",x:"DARPA 무인함 Sea Hunter(ACTUV) 해상 자율 시험 시작",s:["F8"]},
+ {y:2017,d:"’17",side:"ovs",m:"c",x:"DARPA OFFSET(도심 군집 전술) 프로그램 시작",s:["F9"]},
+ {y:2018,d:"’18. 1.",side:"ovs",m:"s",x:"Sea Hunter, 해군연구청(ONR)으로 이관",s:["F8"]},
+ {y:2018,d:"’18",side:"ovs",m:"g",x:"DARPA 지하 자율탐색 경연 SubT Challenge 시작",s:["F10"]},
+ {y:2020,d:"’20",side:"dom",k:"pol",m:"c",x:"「국방과학기술혁신 촉진법」 제정",s:["D1"]},
+ {y:2020,d:"’20. 12.",side:"dom",k:"prj",m:"g",x:"다목적무인차량 신속시범획득사업 착수, ’21.6 시제 2대 육군 인도·6개월 시범운용",s:["N8"]},
+ {y:2020,d:"’20. 8.",side:"ovs",m:"a",x:"DARPA ACE AlphaDogfight: AI가 가상 공중전에서 F-16 조종사에 5:0 승리",s:["F12"]},
+ {y:2020,d:"’20",side:"ovs",m:"s",x:"DARPA NOMARS(무인함) 착수",s:["F16"]},
+ {y:2021,d:"’21",side:"dom",k:"prj",m:"g",x:"「초소형 지상로봇 군집운용 통제기술」 착수(284.70억원)",s:["D3"]},
+ {y:2021,d:"’21. 9.",side:"ovs",m:"g",x:"SubT Challenge 결선(11개국 참가)",s:["F10"]},
+ {y:2021,d:"’21. 10.",side:"ovs",m:"a",x:"DARPA Gremlins, C-130으로 무인기 공중 회수 성공",s:["F11"]},
+ {y:2021,d:"’21. 12.",side:"ovs",m:"c",x:"OFFSET 최종 실험, 지상·공중 플랫폼 300대 이상 군집 운용",s:["F9"]},
+ {y:2022,d:"’22",side:"dom",k:"prj",m:"c",x:"군집·자율 과제 6건 착수: AI 기반 군집무인기 통제(497.47억원), 기뢰탐색 자율 수중보행로봇(401.31억원) 등",s:["D3"]},
+ {y:2022,d:"’22. 12.",side:"dom",k:"pol",m:"c",x:"’23~’27 국방중기계획 발표, AI 기반 유·무인 복합전투체계 발전 명시",s:["N15"]},
+ {y:2022,d:"’22. 12.",side:"dom",k:"pol",m:"a",x:"북한 무인기 5대 영공 침범, 대응전력 확보 논의 본격화",s:["N13","N17"]},
+ {y:2023,d:"’23. 3.",side:"dom",k:"pol",m:"c",x:"국방혁신 4.0 기본계획 재가, 드론작전사령부 창설 계획 발표",s:["N7","N13"]},
+ {y:2023,d:"’23. 4.",side:"dom",k:"pol",m:"c",x:"2023~2037 국방과학기술혁신 기본계획 확정, ⑥ 자율 임무수행 국방전략기술 지정",s:["D1","N11"]},
+ {y:2023,d:"’23. 6.",side:"dom",k:"prj",m:"s",x:"해군 ‘네이비 씨 고스트’ 유·무인 상륙 시연(부산)",s:["N19"]},
+ {y:2023,d:"’23",side:"dom",k:"prj",m:"c",x:"무인전투차량 자율주행 고도화(265.50억원), 기뢰탐지 무인잠수정 군집운용(265.80억원) 등 3건 착수",s:["D3"]},
+ {y:2023,d:"’23. 1.",side:"ovs",m:"c",x:"미 국방부, 자율무기 지침 DoDD 3000.09 10년 만에 개정",s:["F1"]},
+ {y:2023,d:"’23. 3.",side:"ovs",m:"g",x:"DARPA RACER, 완전 무인 차량 12대로 험지 246마일 주행",s:["F13"]},
+ {y:2023,d:"’23. 8.",side:"ovs",m:"c",x:"미 국방부 Replicator 발표(2년 내 소모성 자율체계 수천 대)",s:["F2"]},
+ {y:2023,d:"’23. 9.",side:"ovs",m:"a",x:"AI 조종 X-62A, 유인 F-16과 첫 실기체 공중전",s:["F3"]},
+ {y:2024,d:"’24. 4.",side:"dom",k:"prj",m:"g",x:"다목적무인차량 1단계 사업 입찰 개시(496억원)",s:["N10"]},
+ {y:2024,d:"’24",side:"dom",k:"prj",m:"s",x:"12m급 정찰용 무인수상정 2척 개발 계약(’27년까지)",s:["N18"]},
+ {y:2024,d:"’24. 2.",side:"ovs",m:"s",x:"우크라이나 무인수상정, 러시아 상륙함 격침",s:["N18"]},
+ {y:2024,d:"’24. 2~3.",side:"ovs",m:"s",x:"DARPA Manta Ray 무인잠수정 실물 크기 수중 시험",s:["F15"]},
+ {y:2024,d:"’24. 4.",side:"ovs",m:"g",x:"RACER 2단계 착수, 12톤 궤도형 무인차량 추가",s:["F14"]},
+ {y:2024,d:"’24. 9.",side:"ovs",m:"a",x:"DARPA AIR(가시거리 밖 다기 공중전 자율) 1단계 계약",s:["F18"]},
+ {y:2024,d:"’24. 12.",side:"ovs",m:"c",x:"DARPA ASIMOV, 자율무기 윤리 평가 기준 개발 7개 기관 계약",s:["F17"]},
+ {y:2025,d:"’25",side:"dom",k:"prj",m:"c",x:"전투용 무인수상정 통합제어 및 자율임무체계(491억원), AI/자율 공통 아키텍처(268.32억원) 등 4건 착수",s:["D3"]},
+ {y:2025,d:"’25. 4.",side:"dom",k:"prj",m:"s",x:"해군 전투용 무인수상정 개념설계 착수",s:["N20"]},
+ {y:2025,d:"’25",side:"dom",k:"pol",m:"c",x:"국방데이터 추진전략(’25.7), AI 기반 무기체계 전용 개발 지침(’25.12) 제정",s:["D2"]},
+ {y:2025,d:"’25. 2.",side:"ovs",m:"s",x:"DARPA NOMARS 무인함 USX-1 Defiant 진수",s:["F16"]},
+ {y:2025,d:"’25. 6.",side:"ovs",m:"c",x:"영국 전략방위검토(SDR), 유인 20·무인 80 전력 구성 제시",s:["F7"]},
+ {y:2026,d:"’26. 3.",side:"dom",k:"prj",m:"g",x:"다목적무인차량 사업자 선정 갈등 지속",s:["N10"]},
+ {y:2026,d:"’26. 5.",side:"dom",k:"pol",m:"c",x:"2026 시행계획: AI·무인 신규과제 50% 이상, SW 업그레이드 체계 전환",s:["D2"]},
+ {y:2026,d:"’26. 6.",side:"dom",k:"pol",m:"a",x:"드론사 → 국방드론본부 개편, ’30년까지 소모성 드론 2만 대 이상",s:["N14"]},
+ {y:2026,d:"’26. 9.",side:"dom",k:"pol",m:"c",x:"2027 국방예산 정부안 73.3조원, AI·유무인 복합체계 7,727억원(+55.5%)",s:["N21"]},
+ {y:2026,d:"’26. 11.",side:"dom",k:"pol",m:"a",x:"국방드론본부 창설, 드론작전사령부 작전 기능은 각 군으로 이관",s:["N24"]},
+ {y:2026,d:"’26. 11.",side:"dom",k:"pol",m:"c",x:"국회 국방위, 2027 국방예산 1조4,189억원 순증 의결(드론 무기체계 R&D +150억원)",s:["N23"]},
+ {y:2026,d:"’26. 11.",side:"dom",k:"prj",m:"g",x:"예비군 드론봇중대 시범 운영, ’30년까지 100개로 확대 계획",s:["N25"]},
+ {y:2026,d:"’26",side:"dom",k:"prj",m:"c",x:"LLM 기반 자율전투체계 AI 에이전트(224.32억원), 자율 임무수행 AI 신뢰성 특화연구실 등 착수",s:["D3"]},
+ {y:2026,d:"’26. 3.",side:"ovs",m:"a",x:"DARPA ALIAS 자율비행 블랙호크(H-60Mx), 미 육군에 이관",s:["F19"]},
+ {y:2026,d:"’26. 4.",side:"ovs",m:"c",x:"미 DAWG, FY27 약 550억 달러 드론 예산 요청",s:["F6"]},
+ {y:2026,d:"’26. 9.",side:"ovs",m:"c",x:"미 의회 3개 위원회, DAWG 재량예산 10억 달러만 반영",s:["F20"]},
+ {y:2026,d:"’26. 9.",side:"ovs",m:"c",x:"미 국방부, 4성 자율전쟁사령부(AutoWarCom) 창설 발표",s:["F21"]},
+ {y:2026,d:"’26. 11.",side:"ovs",m:"c",x:"DARPA Unison 공고: 통신 열악 환경의 협업 자율",s:["F22"]}
+];
+const TASKS=[
+ [2021,"초소형 지상로봇 군집운용 통제기술","’21~’27",284.70,"지상"],
+ [2022,"AI 기반 군집무인기 통제기술","’22~’26",497.47,"공중"],
+ [2022,"기뢰탐색용 자율 수중보행로봇 개발 기술","’22~’27",401.31,"해양"],
+ [2022,"소형무장헬기 유무인복합체계용 유무인 자율협업 및 결심지원체계 기술","’22~’26",333.26,"공중"],
+ [2022,"전술 군집 무인기 임무계획 및 자율 임무 재계획 기술","’22~’26",132.48,"공중"],
+ [2022,"다중로봇 협동자율계획 기술","’22~’26",87.57,"지상"],
+ [2022,"동시 감시정찰을 위한 무인기 군집제어 기술","’22~’26",59.33,"공중"],
+ [2023,"기뢰탐지용 무인잠수정 군집 운용 기술","’23~’28",265.80,"해양"],
+ [2023,"무인전투차량의 자율주행 고도화를 위한 능동경로계획 및 VILS 기술","’23~’27",265.50,"지상"],
+ [2023,"AI 전술 참모 및 MR 기반 군집드론봇 운용통제 기술","’23~’27",152.70,"공통"],
+ [2025,"전투용 무인수상정 통합제어 및 자율임무체계 기술","’25~’30",491.00,"해양"],
+ [2025,"유·무인복합체계 적용을 위한 AI/자율 공통 아키텍처 개발","’25~’28",268.32,"공통"],
+ [2025,"유무인복합체계 운용을 위한 전장상황인식 및 지능형 자율판단 공통아키텍처 개발","’25~’29",143.16,"공통"],
+ [2025,"화생방 방호 작전용 자율체계 인터페이스 기술 개발","’25~’30",61.00,"지상"],
+ [2026,"LLM 기반 자율전투체계 AI 에이전트 기술 개발","’26~’30",224.32,"공통"],
+ [2026,"지능형 군집항법 기술","’26~’29",57.11,"공중"],
+ [2026,"자율 임무수행 AI 신뢰성 특화연구실","’26~’30",50.00,"공통"],
+ [2027,"전술임무를 위한 군집무인기 운용기술(예정)","’27~’32",250.00,"공중"],
+ [2027,"전투용 UGV 군집운용 및 AI 사격통제 기술(예정)","’27~’30",50.00,"지상"]
+];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+const srcLinks=a=>a.map(i=>`<a href="#src-${i}">${i}</a>`).join(" ");
+const KIND={pol:"정책·제도",prj:"사업·과제",ovs:"해외"};
+const DOM={"지상":"g","해양":"s","공중":"a","공통":"c"};
+
+const MNAME={g:"지상",s:"해양",a:"공중",c:"공통"};
+function evHTML(e,f){
+  const dim=f!=="all"&&e.m!==f?" dim":"";
+  const k=e.side==="dom"?`<span class="k ${e.k}">${KIND[e.k]}</span>`:"";
+  return `<div class="ev${dim}"><div class="meta"><span class="num">${e.d}</span>${k}<span class="dom ${e.m}">${MNAME[e.m]}</span></div><div class="txt">${esc(e.x)}<span class="src">${srcLinks(e.s)}</span></div></div>`;
+}
+function drawTL(f){
+  const ys=[...new Set(TL.map(e=>e.y))].sort();
+  $("#tl").innerHTML=ys.map(y=>{
+    const d=TL.filter(e=>e.y===y&&e.side==="dom"),o=TL.filter(e=>e.y===y&&e.side==="ovs");
+    const col=(arr,c,lab)=>`<div class="col ${c}"><div class="ml">${lab}</div>${arr.length?arr.map(e=>evHTML(e,f)).join(""):'<div class="empty">—</div>'}</div>`;
+    return `<div class="trow">${col(d,"l","국내")}<div class="y">${y}</div>${col(o,"r","해외")}</div>`;
+  }).join("");
+}
+drawTL("all");
+
+const yrs=[2021,2022,2023,2024,2025,2026,2027];
+const sums=yrs.map(y=>{const t=TASKS.filter(r=>r[0]===y);return{y,n:t.length,v:t.reduce((a,r)=>a+r[3],0)}});
+const mx=Math.max(...sums.map(s=>s.v));
+const fmt=v=>Math.round(v).toLocaleString("ko-KR");
+$("#chart").innerHTML=sums.map(s=>`<div class="crow"><span class="y">${s.y}</span><div class="track"><div class="fill${s.y===2027?" plan":""}" style="width:${(s.v/mx*100).toFixed(1)}%"></div></div><span class="v"><b>${s.n}건</b> · 약 ${fmt(s.v)}억원</span></div>`).join("");
+$("#taskrows").innerHTML=TASKS.map(r=>`<tr><td class="n">${r[0]}</td><td>${esc(r[1])}</td><td class="n">${r[2]}</td><td class="n">${r[3].toFixed(2)}</td><td><span class="dom ${DOM[r[4]]}">${r[4]}</span></td></tr>`).join("");
+
+const years=[...new Set(SRC.map(s=>s.d.slice(0,4)))].sort();
+$("#fy").innerHTML+=years.map(y=>`<option>${y}</option>`).join("");
+let hit="";
+function drawAR(){
+  const q=$("#q").value.trim().toLowerCase(),c=$("#fc").value,y=$("#fy").value;
+  const rows=SRC.filter(s=>(!c||s.c===c)&&(!y||s.d.startsWith(y))&&(!q||(s.id+s.o+s.t+s.s+s.d).toLowerCase().includes(q)));
+  $("#cnt").textContent=`${rows.length}건 표시 · 전체 ${SRC.length}건`;
+  $("#arrows").innerHTML=rows.map(s=>`<tr id="src-${s.id}"${s.id===hit?' class="hit"':""}><td class="code"><b>${s.id}</b></td><td class="n">${s.d}</td><td>${s.u?`<a href="${s.u}" target="_blank" rel="noopener">${esc(s.t)}</a>`:esc(s.t)}<br><span class="cat">${esc(s.o)} · ${s.c}</span></td><td class="muted">${esc(s.s)}</td></tr>`).join("");
+}
+["input","change"].forEach(ev=>["#q","#fc","#fy"].forEach(id=>$(id).addEventListener(ev,()=>{hit="";drawAR()})));
+drawAR();
+
+$("#refs").innerHTML=SRC.map(s=>`<li><span class="code">${s.id}</span>${esc(s.o)}, 「${esc(s.t)}」, ${s.d}. ${s.u?`<a href="${s.u}" target="_blank" rel="noopener">${esc(s.u)}</a>`:'<span class="unk">URL 미확인</span> (수업 배포 PDF 원문 사용)'}</li>`).join("");
+
+const pages=["overview","timeline","outlook","archive","method","sources"];
+function show(p,anchor){
+  if(!pages.includes(p))p="overview";
+  document.querySelectorAll("section.page").forEach(s=>s.hidden=s.dataset.page!==p);
+  document.querySelectorAll("nav.tabs a").forEach(a=>a.dataset.p===p?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+  if(anchor){hit=anchor.slice(4);$("#q").value="";$("#fc").value="";$("#fy").value="";drawAR();const el=document.getElementById(anchor);if(el)el.scrollIntoView({block:"center"});}
+  else window.scrollTo(0,0);
+}
+document.addEventListener("click",e=>{
+  const a=e.target.closest("a[href^='#']");if(!a)return;
+  const h=a.getAttribute("href").slice(1);e.preventDefault();
+  if(h.startsWith("src-")){show("archive",h);history.replaceState(null,"","#archive");}
+  else{show(h);history.replaceState(null,"","#"+h);}
+});
+window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);h.startsWith("src-")?show("archive",h):show(h)});
+show(location.hash.slice(1));
+</script>
+
+</body></html>
